@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TopBall Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1a1f2e;
+            --text: #e8eaed;
+            --muted: #9ca3af;
+            --primary: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #2d3748;
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", "Helvetica", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 50px;
+            padding: 32px 40px;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .brand .dot {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            flex-shrink: 0;
+        }
+
+        .menu {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .page-btn {
+            border: 2px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .page-btn.active,
+        .page-btn:hover {
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadein 0.3s ease;
+        }
+
+        @keyframes fadein {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 42px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .pill {
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            font-size: 13px;
+            color: var(--muted);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 740px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 20px 18px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            font-size: 15px;
+        }
+
+        th {
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: rgba(99, 102, 241, 0.08);
+            font-size: 12px;
+            padding: 18px;
+        }
+
+        tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .to {
+            width: 55px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .team-logo,
+        .club-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .club-logo img,
+        .team-logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .form-bubbles {
+            display: flex;
+            gap: 8px;
+        }
+
+        .form-bubble {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .win { background: var(--success); }
+        .draw { background: #7e8a98; }
+        .loss { background: var(--danger); }
+
+        .fixture-group {
+            margin-bottom: 45px;
+        }
+
+        .fixture-header {
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 24px;
+            font-size: 18px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .match {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 28px;
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        .match:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .match-team {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .match-vs {
+            font-weight: 900;
+            font-size: 36px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .match-time {
+            color: var(--muted);
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            width: 100%;
+            margin-bottom: 12px;
+            order: -1;
+        }
+
+        .match-type {
+            color: var(--muted);
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            width: 100%;
+            margin-bottom: -20px;
+            order: -1;
+        }
+
+        .transfer-row {
+            display: grid;
+            grid-template-columns: 3fr 1.2fr repeat(4, 1.2fr);
+            gap: 24px;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            font-size: 15px;
+            padding: 20px;
+        }
+
+        .transfer-row:last-child { border-bottom: none; }
+
+        .transfer-head {
+            background: rgba(99, 102, 241, 0.08);
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+            color: var(--text);
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 20px;
+        }
+
+        .player-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .player-image {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .player-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .transfer-badge {
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 197, 94, 0.2));
+            color: #10b981;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table-highlight {
+            font-weight: 800;
+            color: #fbbf24;
+            font-size: 18px;
+        }
+
+        small.muted {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .team-card {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .team-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .team-role {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 6px;
+            margin-top: 16px;
+        }
+
+        .team-role:first-of-type {
+            margin-top: 0;
+        }
+
+        .team-info {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(99, 102, 241, 0.08);
+            border-radius: 8px;
+        }
+
+        .team-info-value {
+            font-weight: 600;
+        }
+
+        .players-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .player-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(99, 102, 241, 0.08);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .player-name {
+            font-weight: 600;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .player-contract {
+            font-size: 12px;
+            color: var(--muted);
+            background: rgba(99, 102, 241, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 960px) {
+            .transfer-row,
+            .transfer-head { grid-template-columns: 2fr 1fr 1fr 1fr; }
+            .teams-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+        }
+
+        @media (max-width: 720px) {
+            .topbar { flex-direction: column; align-items: flex-start; }
+            .page-btn { padding: 8px 12px; }
+            .table, .table-wrap table { min-width: 0; }
+            .transfer-row,
+            .transfer-head { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+            .tcol-date, .tcol-contract, .tcol-fee { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <span class="dot"></span> TopBall
+            </div>
+            <div class="menu">
+                <button class="page-btn active" data-page="table">Table</button>
+                <button class="page-btn" data-page="fixtures">Fixtures</button>
+                <button class="page-btn" data-page="transfers">Transfers</button>
+                <button class="page-btn" data-page="teams">Teams</button>
+            </div>
+        </header>
+
+        <section id="table" class="page active">
+            <div class="card">
+                <div class="section-title">
+                    <span>Super League Table Season 1</span>
+                    <span class="pill">All Clubs | 30 Matchdays</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="rank">#</th>
+                                <th>Team</th>
+                                <th>PL</th>
+                                <th>W</th>
+                                <th>D</th>
+                                <th>L</th>
+                                <th>+/-</th>
+                                <th>GD</th>
+                                <th>PTS</th>
+                                <th>Form</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="fixtures" class="page">
+            <div class="card">
+                <div class="section-title">
+                    <span>Fixtures</span>
+                    <span class="pill">Mar 30 - Apr 5</span>
+                </div>
+                <div id="fixtures-container">
+                </div>
+            </div>
+        </section>
+
+        <section id="transfers" class="page">
+            <div class="card">
+                <div class="section-title">
+                    <span>Transfer Market</span>
+                    <span class="pill">Latest Update</span>
+                </div>
+                <div id="transfers-container">
+                </div>
+            </div>
+        </section>
+
+        <section id="teams" class="page">
+            <div class="card">
+                <div class="section-title">
+                    <span>Teams</span>
+                </div>
+                <div id="teams-container">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let dashboardData = null;
+        const IMAGE_URL = '';
+
+        // Fetch the data from JSON file
+        fetch('data.json')
+            .then(response => response.json())
+            .then(data => {
+                dashboardData = data;
+                renderStandings();
+                renderFixtures();
+                renderTransfers();
+                renderTeams();
+            })
+            .catch(error => console.error('Error loading data:', error));
+
+        // Render League Standings
+        function renderStandings() {
+            if (!dashboardData) return;
+            const tbody = document.getElementById('standings-body');
+            tbody.innerHTML = dashboardData.standings.map(team => `
+                <tr>
+                    <td class="rank">${team.rank}</td>
+                    <td class="team">
+                        <span class="club-logo">
+                            <img src="${team.image}" alt="${team.team}" />
+                        </span>
+                        ${team.team}
+                    </td>
+                    <td>${team.played}</td>
+                    <td>${team.wins}</td>
+                    <td>${team.draws}</td>
+                    <td>${team.losses}</td>
+                    <td>${team.goalsFor}-${team.goalsAgainst}</td>
+                    <td>+${team.goalDifference}</td>
+                    <td class="table-highlight">${team.points}</td>
+                    <td>
+                        <div class="form-bubbles">
+                            ${team.form.map(result => {
+                                const className = result === 'W' ? 'win' : result === 'L' ? 'loss' : 'draw';
+                                return `<span class="form-bubble ${className}">${result}</span>`;
+                            }).join('')}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render Fixtures
+        function renderFixtures() {
+            if (!dashboardData) return;
+            const container = document.getElementById('fixtures-container');
+            container.innerHTML = dashboardData.fixtures.map(fixtureGroup => `
+                <div class="fixture-group">
+                    <div class="fixture-header">${fixtureGroup.date}</div>
+                    ${fixtureGroup.matches.map(match => `
+                        <div class="match">
+                            <span class="match-type">${match.type}</span>
+                            <div class="match-time">${match.time}</div>
+                            <div class="match-team">
+                                <span class="club-logo">
+                                    <img src="${match.homeImage}" alt="${match.homeTeam}" />
+                                </span>
+                                <span>${match.homeTeam}</span>
+                            </div>
+                            <div class="match-vs">VS</div>
+                            <div class="match-team">
+                                <span>${match.awayTeam}</span>
+                                <span class="club-logo">
+                                    <img src="${match.awayImage}" alt="${match.awayTeam}" />
+                                </span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        // Render Transfers
+        function renderTransfers() {
+            if (!dashboardData) return;
+            const container = document.getElementById('transfers-container');
+            const transfersHTML = `
+                <div class="transfer-row transfer-head">
+                    <div>Player</div>
+                    <div>Contract</div>
+                    <div>To</div>
+                    <div>From</div>
+                    <div class="tcol-Fee">Fee</div>
+                    <div>Date</div>
+                </div>
+                ${dashboardData.transfers.map(transfer => `
+                    <div class="transfer-row">
+                        <div class="player-item">
+                            <span class="player-image">
+                                <img src="${transfer.image}" alt="${transfer.playerName}" />
+                            </span>
+                            <div>${transfer.playerName}<br><small class="muted">${transfer.club}</small></div>
+                        </div>
+                        <div><span class="transfer-badge">${transfer.contract}</span></div>
+                        <div>${transfer.toClub}</div>
+                        <div>${transfer.fromClub}</div>
+                        <div class="tcol-fee">${transfer.fee}</div>
+                        <div>${transfer.date}</div>
+                    </div>
+                `).join('')}
+            `;
+            container.innerHTML = transfersHTML;
+        }
+
+        // Render Teams
+        function renderTeams() {
+            if (!dashboardData) return;
+            const container = document.getElementById('teams-container');
+            const teamsHTML = `
+                <div style="margin-bottom: 30px;">
+                    <input type="text" id="teamSearch" placeholder="Search teams..." style="width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(99, 102, 241, 0.05); color: var(--text); font-size: 16px;">
+                </div>
+                <div class="teams-grid" id="teams-grid">
+                    ${dashboardData.teams.map(team => `
+                        <div class="team-card" data-team-name="${team.name.toLowerCase()}">
+                            <div class="team-name">${team.name}</div>
+                            
+                            <div class="team-role">President</div>
+                            <div class="team-info">
+                                <span class="team-info-value">${team.president}</span>
+                            </div>
+                            
+                            ${team.managers.length > 0 ? `
+                                <div class="team-role">Managers</div>
+                                ${team.managers.map(manager => `
+                                    <div class="team-info">
+                                        <span class="team-info-value">${manager}</span>
+                                    </div>
+                                `).join('')}
+                            ` : ''}
+                            
+                            ${team.players.length > 0 ? `
+                                <div class="team-role">Players</div>
+                                <div class="players-list">
+                                    ${team.players.map(player => `
+                                        <div class="player-entry">
+                                            <span class="player-name">${player.name}</span>
+                                            <span class="player-contract">${player.contract}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : '<div class="team-role" style="margin-top: 16px;">No players assigned</div>'}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.innerHTML = teamsHTML;
+            
+            // Add search functionality
+            const searchInput = document.getElementById('teamSearch');
+            searchInput.addEventListener('keyup', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const teamCards = document.querySelectorAll('.team-card');
+                teamCards.forEach(card => {
+                    const teamName = card.getAttribute('data-team-name');
+                    card.style.display = teamName.includes(searchTerm) ? 'block' : 'none';
+                });
+            });
+        }
+
+        // Page navigation
+        const buttons = document.querySelectorAll('.page-btn');
+        const pages = document.querySelectorAll('.page');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const p = btn.getAttribute('data-page');
+                buttons.forEach(b => b.classList.toggle('active', b === btn));
+                pages.forEach(page => page.classList.toggle('active', page.id === p));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+{
+  "league": {
+    "name": "Super League",
+    "season": "1",
+    "title": "Super League Table Season 1",
+    "matchdays": "5 Matchdays"
+  },
+  "standings": [
+    {
+      "rank": 1,
+      "team": "E.V.V. '58",
+      "image": "clubs/E.V.V.58.png",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "goalDifference": 0,
+      "points": 0,
+      "form": ["?", "?", "?", "?", "?"]
+    },
+    {
+      "rank": 2,
+      "team": "OverPeak FC",
+      "image": "clubs/OverPeak FC.png",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "goalDifference": 0,
+      "points": 0,
+      "form": ["?", "?", "?", "?", "?"]
+    },
+    {
+      "rank": 3,
+      "team": "Real Peak",
+      "image": "clubs/Real Peak.png",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "goalDifference": 0,
+      "points": 0,
+      "form": ["?", "?", "?", "?", "?"]
+    },
+    {
+      "rank": 4,
+      "team": "Ducky United",
+      "image": "clubs/Ducky United.png",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "goalDifference": 0,
+      "points": 0,
+      "form": ["?", "?", "?", "?", "?"]
+    },
+    {
+      "rank": 5,
+      "team": "Eclipse Athletic",
+      "image": "clubs/Eclipse Athletic.png",
+      "played": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "goalDifference": 0,
+      "points": 0,
+      "form": ["?", "?", "?", "?", "?"]
+    }
+  ],
+  "fixtures": [
+    {
+      "date": "Tuesday, Mar 31",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "19:30 CET",
+          "homeTeam": "E.V.V. '58",
+          "homeImage": "clubs/E.V.V.58.png",
+          "awayTeam": "OverPeak FC",
+          "awayImage": "clubs/OverPeak FC.png"
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "playerName": "Polarity",
+      "image": "people/polarityy_..png",
+      "club": "E.V.V. '58",
+      "contract": "A Contract",
+      "toClub": "E.V.V. '58",
+      "fromClub": "Free Agent",
+      "fee": "€0",
+      "date": "Mar 31, 2026"
+    }
+  ],
+  "teams": [
+    {
+      "name": "E.V.V. '58",
+      "image": "clubs/E.V.V.58.png",
+      "president": "Purple",
+      "managers": ["Victorious hikaru"],
+      "players": [
+        {
+          "name": "Polarity",
+          "contract": "A Contract"
+        },
+        {
+          "name": "Cooper",
+          "contract": "B Contract"
+        },
+        {
+          "name": "ItzRafa",
+          "contract": "C Contract"
+        },
+        {
+          "name": "KmplX",
+          "contract": "C Contract"
+        },
+        {
+          "name": "user123984354",
+          "contract": "C Contract"
+        }
+      ]
+    },
+    {
+      "name": "OverPeak FC",
+      "image": "clubs/OverPeak FC.png",
+      "president": "Bjerke 82",
+      "managers": ["Mibombo"],
+      "players": [
+        {
+          "name": "Senne Lammens",
+          "contract": "B Contract"
+        },
+        {
+          "name": "Marclos",
+          "contract": "C Contract"
+        },
+        {
+          "name": "Dark",
+          "contract": "C Contract"
+        }
+      ]
+    },
+    {
+      "name": "Eclipse Athletic",
+      "image": "clubs/Eclipse Athletic.png",
+      "president": "JCBrav",
+      "managers": [],
+      "players": []
+    },
+    {
+      "name": "Ducky United",
+      "image": "clubs/Ducky United.png",
+      "president": "Pepper57",
+      "managers": ["Bumba"],
+      "players": []
+    },
+    {
+      "name": "Real Peak",
+      "image": "clubs/Real Peak.png",
+      "president": "PHILFODENISGOATED",
+      "managers": ["Rokinjo111"],
+      "players": [
+        {
+          "name": "Mr. Peanut",
+          "contract": "C Contract"
+        }
+      ]
+    }
+  ]
+}
