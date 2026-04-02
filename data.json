@@ -97,6 +97,16 @@
   ],
   "transfers": [
     {
+      "playerName": "DAV!D",
+      "image": "people/gojo_____.png",
+      "club": "Ducky United",
+      "contract": "C Contract",
+      "toClub": "Ducky United",
+      "fromClub": "Free Agent",
+      "fee": "€0",
+      "date": "Apr 2, 2026"
+    },
+    {
       "playerName": "Lucas",
       "image": "people/n1tr0.1060.png",
       "club": "OverPeak FC",
@@ -104,7 +114,7 @@
       "toClub": "OverPeak FC",
       "fromClub": "Real Peak",
       "fee": "€2.700.000",
-      "date": "Apr 2, 2026"
+      "date": "Apr 1, 2026"
     },
     {
       "playerName": "Polarity",
@@ -198,6 +208,10 @@
         {
           "name": "Cooper",
           "contract": "B Contract"
+        },
+        {
+          "name": "DAV!D",
+          "contract": "C Contract"
         }
       ]
     },
