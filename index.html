@@ -120,6 +120,37 @@
             margin-bottom: 40px;
         }
 
+/* REMOVE line-through from container */
+.cancelled {
+  opacity: 0.6;
+}
+
+/* 👇 Apply line-through ONLY to text */
+.cancelled .team-name,
+.cancelled .match-type,
+.cancelled .match-time {
+  text-decoration: line-through;
+}
+
+/* 👇 Keep score clean */
+.match-score {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-right: 10px;
+}
+
+.cancelled .match-score {
+  text-decoration: none;
+  opacity: 1;
+}
+
+/* 👇 Keep logos clean */
+.cancelled .club-logo {
+  text-decoration: none;
+  opacity: 1;
+}
+
         .section-title {
             display: flex;
             justify-content: space-between;
@@ -611,22 +642,25 @@
                 <div class="fixture-group">
                     <div class="fixture-header">${fixtureGroup.date}</div>
                     ${fixtureGroup.matches.map(match => `
-                        <div class="match">
+                        <div class="match ${match.cancelled ? 'cancelled' : ''}">
                             <span class="match-type">${match.type}</span>
                             <div class="match-time">${match.time}</div>
-                            <div class="match-team">
-                                <span class="club-logo">
-                                    <img src="${match.homeImage}" alt="${match.homeTeam}" />
-                                </span>
-                                <span>${match.homeTeam}</span>
-                            </div>
+<div class="match-team">
+    <span class="match-score">${match.homeScore ?? ''}</span>
+    <span class="club-logo">
+        <img src="${match.homeImage}" alt="${match.homeTeam}" />
+    </span>
+    <span class="team-name">${match.homeTeam}</span>
+</div>
                             <div class="match-vs">VS</div>
-                            <div class="match-team">
-                                <span>${match.awayTeam}</span>
-                                <span class="club-logo">
-                                    <img src="${match.awayImage}" alt="${match.awayTeam}" />
-                                </span>
-                            </div>
+<div class="match-team">
+<span class="team-name">${match.awayTeam}</span>
+<span class="club-logo">
+    <img src="${match.awayImage}" alt="${match.awayTeam}" />
+</span>
+<span class="match-score">${match.awayScore ?? ''}</span>
+    </span>
+</div>
                         </div>
                     `).join('')}
                 </div>
@@ -677,11 +711,6 @@
                     ${dashboardData.teams.map(team => `
                         <div class="team-card" data-team-name="${team.name.toLowerCase()}">
                             <div class="team-name">${team.name}</div>
-                            
-                            <div class="team-role">President</div>
-                            <div class="team-info">
-                                <span class="team-info-value">${team.president}</span>
-                            </div>
                             
                             ${team.managers.length > 0 ? `
                                 <div class="team-role">Managers</div>

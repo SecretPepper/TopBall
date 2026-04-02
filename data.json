@@ -87,12 +87,25 @@
           "homeTeam": "E.V.V. '58",
           "homeImage": "clubs/E.V.V.58.png",
           "awayTeam": "OverPeak FC",
-          "awayImage": "clubs/OverPeak FC.png"
+          "awayImage": "clubs/OverPeak FC.png",
+          "homeScore": 13,
+          "awayScore": 3,
+          "cancelled": true
         }
       ]
     }
   ],
   "transfers": [
+    {
+      "playerName": "Lucas",
+      "image": "people/n1tr0.1060.png",
+      "club": "OverPeak FC",
+      "contract": "B Contract",
+      "toClub": "OverPeak FC",
+      "fromClub": "Real Peak",
+      "fee": "€2.700.000",
+      "date": "Apr 2, 2026"
+    },
     {
       "playerName": "Polarity",
       "image": "people/polarityy_..png",
@@ -108,15 +121,14 @@
     {
       "name": "E.V.V. '58",
       "image": "clubs/E.V.V.58.png",
-      "president": "Purple",
-      "managers": ["Victorious hikaru"],
+      "managers": ["Purple", "Victorious hikaru"],
       "players": [
         {
           "name": "Polarity",
           "contract": "A Contract"
         },
         {
-          "name": "Cooper",
+          "name": "Son goku-Squechi",
           "contract": "B Contract"
         },
         {
@@ -136,11 +148,18 @@
     {
       "name": "OverPeak FC",
       "image": "clubs/OverPeak FC.png",
-      "president": "Bjerke 82",
-      "managers": ["Mibombo"],
+      "managers": ["Bjerke 82", "Mibombo", "PHILFODENISGOATED"],
       "players": [
         {
-          "name": "Senne Lammens",
+          "name": "Astro",
+          "contract": "A Contract"
+        },
+        {
+          "name": "Lucas",
+          "contract": "B Contract"
+        },
+        {
+          "name": "PeterBlockTV",
           "contract": "B Contract"
         },
         {
@@ -150,22 +169,37 @@
         {
           "name": "Dark",
           "contract": "C Contract"
+        },
+        {
+          "name": "HTZ GHOST",
+          "contract": "C Contract"
+        },
+        {
+          "name": "xColdRlx",
+          "contract": "C Contract"
         }
       ]
     },
     {
       "name": "Eclipse Athletic",
       "image": "clubs/Eclipse Athletic.png",
-      "president": "JCBrav",
-      "managers": [],
+      "managers": ["JCBrav"],
       "players": []
     },
     {
       "name": "Ducky United",
       "image": "clubs/Ducky United.png",
-      "president": "Pepper57",
-      "managers": ["Bumba"],
-      "players": []
+      "managers": ["Pepper","Bumba"],
+      "players": [
+        {
+          "name": "Ad4m for life",
+          "contract": "B Contract"
+        },
+        {
+          "name": "Cooper",
+          "contract": "B Contract"
+        }
+      ]
     },
     {
       "name": "Real Peak",
