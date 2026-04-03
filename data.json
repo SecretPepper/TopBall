@@ -36,8 +36,8 @@
     },
     {
       "rank": 3,
-      "team": "Real Peak",
-      "image": "clubs/Real Peak.png",
+      "team": "FCF",
+      "image": "clubs/FCF.png",
       "played": 0,
       "wins": 0,
       "draws": 0,
@@ -64,8 +64,8 @@
     },
     {
       "rank": 5,
-      "team": "Eclipse Athletic",
-      "image": "clubs/Eclipse Athletic.png",
+      "team": "Frozen",
+      "image": "clubs/Frozen.png",
       "played": 0,
       "wins": 0,
       "draws": 0,
@@ -91,6 +91,45 @@
           "homeScore": 13,
           "awayScore": 3,
           "cancelled": true
+        }
+      ]
+    },
+    {
+      "date": "Friday, Apr 3",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "E.V.V. '58",
+          "homeImage": "clubs/E.V.V.58.png",
+          "awayTeam": "Ducky United",
+          "awayImage": "clubs/Ducky United.png"
+        }
+      ]
+    },
+    {
+      "date": "Saturday, Apr 4",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "Ducky United",
+          "homeImage": "clubs/Ducky United.png",
+          "awayTeam": "OverPeak FC",
+          "awayImage": "clubs/OverPeak FC.png"
+        }
+      ]
+    },
+    {
+      "date": "Sunday, Apr 5",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "OverPeak FC",
+          "homeImage": "clubs/OverPeak FC.png",
+          "awayTeam": "E.V.V. '58",
+          "awayImage": "clubs/E.V.V.58.png"
         }
       ]
     }
@@ -158,14 +197,14 @@
     {
       "name": "OverPeak FC",
       "image": "clubs/OverPeak FC.png",
-      "managers": ["Bjerke 82", "Mibombo", "PHILFODENISGOATED"],
+      "managers": ["Bjerke 82", "PHILFODENISGOATED"],
       "players": [
         {
           "name": "Astro",
           "contract": "A Contract"
         },
         {
-          "name": "Lucas",
+          "name": "Mibombo",
           "contract": "B Contract"
         },
         {
@@ -183,17 +222,13 @@
         {
           "name": "HTZ GHOST",
           "contract": "C Contract"
-        },
-        {
-          "name": "xColdRlx",
-          "contract": "C Contract"
         }
       ]
     },
     {
-      "name": "Eclipse Athletic",
-      "image": "clubs/Eclipse Athletic.png",
-      "managers": ["JCBrav"],
+      "name": "Frozen",
+      "image": "clubs/Frozen.png",
+      "managers": ["Glumi"],
       "players": []
     },
     {
@@ -212,19 +247,26 @@
         {
           "name": "DAV!D",
           "contract": "C Contract"
+        },
+        {
+          "name": "xColdRlx",
+          "contract": "C Contract"
+        },
+        {
+          "name": "drxo",
+          "contract": "C Contract"
+        },
+        {
+          "name": "JCBrav",
+          "contract": "C Contract"
         }
       ]
     },
     {
-      "name": "Real Peak",
-      "image": "clubs/Real Peak.png",
-      "president": "PHILFODENISGOATED",
-      "managers": ["Rokinjo111"],
+      "name": "FCF",
+      "image": "clubs/FCF.png",
+      "managers": ["Twinkle"],
       "players": [
-        {
-          "name": "Mr. Peanut",
-          "contract": "C Contract"
-        }
       ]
     }
   ]
