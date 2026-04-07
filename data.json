@@ -9,7 +9,7 @@
     {
       "rank": 1,
       "team": "E.V.V. '58",
-      "image": "clubs/E.V.V.58.png",
+      "image": "clubs/E.V.V. '58.png",
       "played": 0,
       "wins": 0,
       "draws": 0,
@@ -64,8 +64,8 @@
     },
     {
       "rank": 5,
-      "team": "Frozen",
-      "image": "clubs/Frozen.png",
+      "team": "Galacticos",
+      "image": "clubs/Galacticos.png",
       "played": 0,
       "wins": 0,
       "draws": 0,
@@ -79,36 +79,75 @@
   ],
   "fixtures": [
     {
-      "date": "Tuesday, Mar 31",
-      "matches": [
-        {
-          "type": "Club Friendly",
-          "time": "19:30 CET",
-          "homeTeam": "E.V.V. '58",
-          "homeImage": "clubs/E.V.V.58.png",
-          "awayTeam": "OverPeak FC",
-          "awayImage": "clubs/OverPeak FC.png",
-          "homeScore": 13,
-          "awayScore": 3,
-          "cancelled": true
-        }
-      ]
-    },
-    {
-      "date": "Friday, Apr 3",
+      "date": "Monday, Apr 6",
       "matches": [
         {
           "type": "Club Friendly",
           "time": "20:00 CET",
           "homeTeam": "E.V.V. '58",
-          "homeImage": "clubs/E.V.V.58.png",
+          "homeImage": "clubs/E.V.V. '58.png",
           "awayTeam": "Ducky United",
-          "awayImage": "clubs/Ducky United.png"
+          "awayImage": "clubs/Ducky United.png",
+          "homeScore": 3,
+          "awayScore": 0,
+          "cancelled": true
         }
       ]
     },
     {
-      "date": "Saturday, Apr 4",
+      "date": "Tuesday, Apr 7",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "Ducky United",
+          "homeImage": "clubs/Ducky United.png",
+          "awayTeam": "FCF",
+          "awayImage": "clubs/FCF.png"
+        }
+      ]
+    },
+    {
+      "date": "Wednesday, Apr 8",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "E.V.V. '58",
+          "homeImage": "clubs/E.V.V. '58.png",
+          "awayTeam": "OverPeak FC",
+          "awayImage": "clubs/OverPeak FC.png"
+        }
+      ]
+    },
+    {
+      "date": "Thursday, Apr 9",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "FCF",
+          "homeImage": "clubs/FCF.png",
+          "awayTeam": "E.V.V. '58",
+          "awayImage": "clubs/E.V.V. '58.png"
+        }
+      ]
+    },
+    {
+      "date": "Friday, Apr 10",
+      "matches": [
+        {
+          "type": "Club Friendly",
+          "time": "20:00 CET",
+          "homeTeam": "OverPeak FC",
+          "homeImage": "clubs/OverPeak FC.png",
+          "awayTeam": "FCF",
+          "awayImage": "clubs/FCF.png"
+        }
+      ]
+    },
+    {
+      "date": "Saturday, Apr 11",
       "matches": [
         {
           "type": "Club Friendly",
@@ -121,15 +160,15 @@
       ]
     },
     {
-      "date": "Sunday, Apr 5",
+      "date": "Sunday, Apr 12",
       "matches": [
         {
-          "type": "Club Friendly",
+          "type": "International Friendly",
           "time": "20:00 CET",
-          "homeTeam": "OverPeak FC",
-          "homeImage": "clubs/OverPeak FC.png",
-          "awayTeam": "E.V.V. '58",
-          "awayImage": "clubs/E.V.V.58.png"
+          "homeTeam": "England",
+          "homeImage": "country/England.png",
+          "awayTeam": "Germany",
+          "awayImage": "country/Germany.png"
         }
       ]
     }
@@ -168,105 +207,298 @@
   ],
   "teams": [
     {
-      "name": "E.V.V. '58",
-      "image": "clubs/E.V.V.58.png",
+      "name": "E.V.V. 58",
+      "image": "clubs/E.V.V. '58.png",
+      "stats": {
+        "played": 3,
+        "wins": 3,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "goalDifference": 0,
+        "points": 0
+      },
       "managers": ["Purple", "Victorious hikaru"],
       "players": [
         {
           "name": "Polarity",
-          "contract": "A Contract"
+          "contract": "A Contract",
+          "marketValue": "€4.300.000",
+          "transferHistory": [
+            { "club": "E.V.V. '58", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
-          "name": "Son goku-Squechi",
-          "contract": "B Contract"
+          "name": "Glumi",
+          "contract": "B Contract",
+          "marketValue": "€2.800.000",
+          "transferHistory": [
+            { "club": "E.V.V. '58", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "ItzRafa",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€400.000",
+          "transferHistory": [
+            { "club": "E.V.V. '58", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "KmplX",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€5.200.000",
+          "transferHistory": [
+            { "club": "E.V.V. '58", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "user123984354",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€3.100.000",
+          "transferHistory": [
+            { "club": "E.V.V. '58", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Cooper",
+          "contract": "C Contract",
+          "marketValue": "€4.500.000",
+          "transferHistory": [
+            { "club": "E.V.V. '58", "year": 2026, "fee": "€3.100.000" },
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" },
+            { "club": "E.V.V. '58", "year": 2026, "fee": "Free Agent" }
+          ]
         }
       ]
     },
     {
       "name": "OverPeak FC",
       "image": "clubs/OverPeak FC.png",
-      "managers": ["Bjerke 82", "PHILFODENISGOATED"],
+      "stats": {
+        "played": 2,
+        "wins": 0,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "goalDifference": 0,
+        "points": 0
+      },
+      "managers": ["Bjerke 82"],
       "players": [
         {
-          "name": "Astro",
-          "contract": "A Contract"
-        },
-        {
           "name": "Mibombo",
-          "contract": "B Contract"
+          "contract": "B Contract",
+          "marketValue": "€500.000",
+          "transferHistory": [
+            { "club": "OverPeak FC", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "PeterBlockTV",
-          "contract": "B Contract"
-        },
-        {
-          "name": "Marclos",
-          "contract": "C Contract"
+          "contract": "B Contract",
+          "marketValue": "€900.000",
+          "transferHistory": [
+            { "club": "OverPeak FC", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "Dark",
-          "contract": "C Contract"
-        },
-        {
-          "name": "HTZ GHOST",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€350.000",
+          "transferHistory": [
+            { "club": "OverPeak FC", "year": 2026, "fee": "Free Agent" }
+          ]
         }
       ]
     },
     {
-      "name": "Frozen",
-      "image": "clubs/Frozen.png",
-      "managers": ["Glumi"],
-      "players": []
+      "name": "Galacticos",
+      "image": "clubs/Galacticos.png",
+      "stats": {
+        "played": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "goalDifference": 0,
+        "points": 0
+      },
+      "managers": ["Dinodoca"],
+      "players": [
+        {
+          "name": "Taryk",
+          "contract": "A Contract",
+          "marketValue": "€1.100.000",
+          "transferHistory": [
+            { "club": "Galacticos", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Frosty",
+          "contract": "B Contract",
+          "marketValue": "€800.000",
+          "transferHistory": [
+            { "club": "Galacticos", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Adnan",
+          "contract": "B Contract",
+          "marketValue": "€800.000",
+          "transferHistory": [
+            { "club": "Galacticos", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "AJD1N",
+          "contract": "C Contract",
+          "marketValue": "€500.000",
+          "transferHistory": [
+            { "club": "Galacticos", "year": 2026, "fee": "Free Agent" }
+          ]
+        }
+      ]
     },
     {
       "name": "Ducky United",
       "image": "clubs/Ducky United.png",
+      "stats": {
+        "played": 3,
+        "wins": 1,
+        "draws": 0,
+        "losses": 2,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "goalDifference": 0,
+        "points": 0
+      },
       "managers": ["Pepper","Bumba"],
       "players": [
         {
           "name": "Ad4m for life",
-          "contract": "B Contract"
+          "contract": "B Contract",
+          "marketValue": "€1.300.000",
+          "transferHistory": [
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
-          "name": "Cooper",
-          "contract": "B Contract"
-        },
-        {
-          "name": "DAV!D",
-          "contract": "C Contract"
+          "name": "BABA boey",
+          "contract": "C Contract",
+          "marketValue": "€400.000",
+          "transferHistory": [
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "xColdRlx",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€1.200.000",
+          "transferHistory": [
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "drxo",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€300.000",
+          "transferHistory": [
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" }
+          ]
         },
         {
           "name": "JCBrav",
-          "contract": "C Contract"
+          "contract": "C Contract",
+          "marketValue": "€200.000",
+          "transferHistory": [
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Sirsoot",
+          "contract": "C Contract",
+          "marketValue": "€300.000",
+          "transferHistory": [
+            { "club": "Ducky United", "year": 2026, "fee": "Free Agent" }
+          ]
         }
       ]
     },
     {
       "name": "FCF",
       "image": "clubs/FCF.png",
-      "managers": ["Twinkle"],
+      "stats": {
+        "played": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "goalsFor": 0,
+        "goalsAgainst": 0,
+        "goalDifference": 0,
+        "points": 0
+      },
+      "managers": ["Twinkle", "PHILFODENISGOATED"],
       "players": [
+        {
+          "name": "SimplyPlxyed",
+          "contract": "B Contract",
+          "marketValue": "€700.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "PelicanRL",
+          "contract": "C Contract",
+          "marketValue": "€150.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Spectre",
+          "contract": "C Contract",
+          "marketValue": "€100.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Adlegend",
+          "contract": "C Contract",
+          "marketValue": "€150.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Accion",
+          "contract": "C Contract",
+          "marketValue": "€200.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "MnM",
+          "contract": "C Contract",
+          "marketValue": "€150.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        },
+        {
+          "name": "Taim",
+          "contract": "C Contract",
+          "marketValue": "€150.000",
+          "transferHistory": [
+            { "club": "FCF", "year": 2026, "fee": "Free Agent" }
+          ]
+        }
       ]
     }
   ]
